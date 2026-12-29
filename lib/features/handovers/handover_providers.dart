@@ -13,11 +13,8 @@ import '../core/core_auth.dart';
 /// rather than twice.
 
 /// The stage pipeline, in order — matches slk-core's own `STAGES`
-/// (apps/web/src/lib/stages.ts). Label Stitching is sent automatically when
-/// QR codes are generated, so it never belongs in a manual Send picker —
-/// see [kSendableStages].
+/// (apps/web/src/lib/stages.ts).
 const kStages = <String>[
-  'Label Stitching',
   'Salava',
   'Karakkaya',
   'Print',
@@ -27,17 +24,8 @@ const kStages = <String>[
   'Ironing',
 ];
 
-/// [kStages] minus Label Stitching — what the Send screen's stage picker
-/// actually offers.
-const kSendableStages = <String>[
-  'Salava',
-  'Karakkaya',
-  'Print',
-  'Second Print',
-  'Nellateeta',
-  'Udukulu',
-  'Ironing',
-];
+/// What the Send screen's stage picker offers.
+const kSendableStages = kStages;
 
 /// "Salava" -> "Salava + Karakkaya": the name of a combined trip, one vendor
 /// doing several stages in a single visit. [through] null or empty (or not

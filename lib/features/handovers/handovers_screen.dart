@@ -39,7 +39,7 @@ class ScanProblem {
 
   /// This problem alone. Every message from `checkThaanForSend` /
   /// `checkThaanForReceive` already names the Thaan it's about —
-  /// "T00002041 is already out for Label Stitching." — so prefixing the
+  /// "T00002041 is already out for Salava." — so prefixing the
   /// code again would just say it twice. Only genuinely code-blind
   /// failures (a dropped connection, mid-scan) need the code added back
   /// in, or there'd be no way to tell which scan they belonged to.

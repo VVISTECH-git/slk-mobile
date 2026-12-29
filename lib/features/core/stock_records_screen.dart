@@ -20,7 +20,7 @@ import '../thaans/thaan_providers.dart';
 /// asked in a different posture, so it gets its own screen rather than a
 /// tab on the catalogue.
 ///
-/// One label, either way. The QR stitched onto a Thaan at Label Stitching
+/// One label, either way. The QR stapled onto a Thaan after cutting
 /// is the same code it keeps as a piece once it goes on the shelf, so
 /// `GET /thaans/lookup?code=` answers for both: where it is in the
 /// pipeline while it is a Thaan, and where it sits in stock once it is a
@@ -186,7 +186,7 @@ class _StockRecordsScreenState extends ConsumerState<StockRecordsScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Scan the label on a saree — the same one it has carried since Label Stitching.',
+              'Scan the label on a saree — the same one it has carried since cutting.',
               style: TextStyle(fontSize: 12, color: p.textMuted),
             ),
             const SizedBox(height: 20),
