@@ -40,7 +40,9 @@ workflows:
       # publish both, in whichever order they finished.
       cancel_previous_builds: true
     environment:
-      flutter: stable
+      # Pinned: a newer stable Flutter refuses this project's Gradle 8.14.
+      # Raise it together with Gradle, AGP and Kotlin.
+      flutter: 3.41.4
       java: 17
       android_signing:
         # Name of the Android keystore reference in Codemagic → Code signing
@@ -51,6 +53,10 @@ workflows:
         # service-account JSON). Create this group in Codemagic and add that var.
         - google_play
     scripts:
+      # Flutter prefers Android Studio's bundled Java over `java:` above, and
+      # that one is too new for Gradle 8.14.
+      - name: Use Java 17
+        script: flutter config --jdk-dir="$JAVA_HOME"
       - name: Flutter packages
         script: flutter pub get
       - name: Static analysis
