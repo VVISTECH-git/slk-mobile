@@ -134,7 +134,7 @@ class _BaleRow extends StatelessWidget {
     return AppListRow(
       title: '${bale.code} · ${bale.supplierName}',
       subtitle: '${bale.itemName} · ${bale.metresReceived} ${bale.uom} · ${bale.billEntryDate}'
-          '${bale.thaanCount > 0 ? ' · ${bale.thaanCount} Thaan${bale.thaanCount == 1 ? '' : 's'} so far' : ''}',
+          '${bale.thaanCount > 0 ? ' · ${bale.thaanCount} piece${bale.thaanCount == 1 ? '' : 's'} so far' : ''}',
       trailing: StatusBadge(bale.status.replaceAll('_', ' '), tone: tone),
       chevron: onTap != null,
       onTap: onTap,
@@ -187,7 +187,7 @@ class _RecordThaansSheetState extends ConsumerState<_RecordThaansSheet> {
   Future<void> _record() async {
     final count = _count.text.trim();
     if (!(int.tryParse(count) != null && int.parse(count) > 0)) {
-      showError(context, 'Enter how many Thaans were just cut.');
+      showError(context, 'Enter how many pieces were just cut.');
       return;
     }
 
@@ -296,16 +296,16 @@ class _RecordThaansSheetState extends ConsumerState<_RecordThaansSheet> {
       children: [
         InlineNotice(
           cut
-              ? 'Cutting is complete — ${_bale.thaanCount} Thaan${_bale.thaanCount == 1 ? '' : 's'}.'
+              ? 'Cutting is complete — ${_bale.thaanCount} piece${_bale.thaanCount == 1 ? '' : 's'}.'
               : _bale.thaanCount > 0
-                  ? '${_bale.thaanCount} Thaan${_bale.thaanCount == 1 ? '' : 's'} recorded so far.'
-                  : 'No Thaans recorded yet.',
+                  ? '${_bale.thaanCount} piece${_bale.thaanCount == 1 ? '' : 's'} recorded so far.'
+                  : 'No pieces recorded yet.',
           icon: Icons.content_cut,
         ),
         if (!cut) ...[
           const SizedBox(height: 14),
           AppTextField(
-          label: 'Thaans just cut',
+          label: 'Pieces just cut',
           controller: _count,
           autofocus: true,
           keyboardType: TextInputType.number,
@@ -329,7 +329,7 @@ class _RecordThaansSheetState extends ConsumerState<_RecordThaansSheet> {
           if (_bale.thaanCount == 0)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text('Record at least one Thaan before this bale can be marked cut.', style: hintStyle),
+              child: Text('Record at least one piece before this bale can be marked cut.', style: hintStyle),
             ),
         ],
         const SectionHeader('QR codes', top: 20),
