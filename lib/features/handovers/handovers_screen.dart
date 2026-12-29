@@ -918,7 +918,7 @@ class _SendPanelState extends ConsumerState<_SendPanel>
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: SectionHeader(
-                'Scanned',
+                'Scanned · ${_items.length}',
                 top: 0,
                 trailing: AppButton.ghost(
                   label: 'Clear',
@@ -1411,7 +1411,7 @@ class _ReceivePanelState extends ConsumerState<_ReceivePanel>
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: SectionHeader(
-                'Scanned',
+                'Scanned · ${_items.length}',
                 top: 0,
                 trailing: AppButton.ghost(label: 'Clear', compact: true, onPressed: _busy ? null : _clear),
               ),
