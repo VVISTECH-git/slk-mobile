@@ -172,7 +172,7 @@ const _modules = [
   ),
   _Module(
     'Handovers',
-    'Scan a Thaan out, scan it back',
+    'Scan a piece out, scan it back',
     Icons.sync_alt,
     '/core/handovers',
     ['Bale Custodian', 'Handler'],
@@ -185,7 +185,7 @@ const _modules = [
     ['Bale Custodian'],
   ),
   _Module(
-    'Scan a Thaan',
+    'Scan a piece',
     'See a printed label\'s bale, stage and status',
     Icons.qr_code_scanner,
     '/core/thaans/scan',
@@ -200,7 +200,7 @@ const _modules = [
   ),
   _Module(
     'Stage Summary',
-    'How many Thaans sit at each stage, and which',
+    'How many pieces sit at each stage, and which',
     Icons.bar_chart_outlined,
     '/core/thaans/stage-summary',
     ['Production Manager', 'Operations Manager'],

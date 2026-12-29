@@ -69,7 +69,7 @@ class _PrintLabelsScreenState extends ConsumerState<PrintLabelsScreen> {
                         for (final b in shown)
                           AppListRow(
                             title: '${b.code} · ${b.supplierName}',
-                            subtitle: '${b.itemName} · ${b.qrGeneratedCount} of ${b.thaanCount} Thaans coded',
+                            subtitle: '${b.itemName} · ${b.qrGeneratedCount} of ${b.thaanCount} pieces coded',
                             chevron: true,
                             onTap: () => Navigator.of(context).push(
                               MaterialPageRoute(builder: (_) => ThaanLabelsScreen(baleId: b.id)),

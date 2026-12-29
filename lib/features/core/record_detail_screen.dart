@@ -706,13 +706,13 @@ class _ProductionSection extends ConsumerWidget {
             ),
           ],
         ),
-        SectionHeader('Thaans', trailing: Text('${pipeline.thaanCount}')),
+        SectionHeader('Pieces', trailing: Text('${pipeline.thaanCount}')),
         AsyncView<List<CorePipelineThaan>>(
           value: thaans,
           onRetry: () => ref.invalidate(recordThaansProvider(recordId)),
           loading: const LoadingState(rows: 3),
           isEmpty: (rows) => rows.isEmpty,
-          emptyMessage: 'No Thaans linked to this record.',
+          emptyMessage: 'No pieces linked to this record.',
           data: (rows) => AppListGroup(
             children: [
               for (final t in rows)

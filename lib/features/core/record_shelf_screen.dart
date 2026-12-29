@@ -238,7 +238,7 @@ class _RecordShelfScreenState extends ConsumerState<RecordShelfScreen> {
           ),
           const SizedBox(height: 16),
           const InlineNotice(
-            'Each Thaan becomes a piece with its own code — the QR label already on it is the shelf label.',
+            'Each piece goes on the shelf with its own code — the QR label already on it is the shelf label.',
             icon: Icons.qr_code_2,
           ),
           const SizedBox(height: 8),
@@ -264,7 +264,7 @@ class _RecordShelfScreenState extends ConsumerState<RecordShelfScreen> {
       subtitle: d?.designCode,
       actions: const [ThemeButton()],
       body: SuccessState(
-        title: '$n Thaan${n == 1 ? '' : 's'} on the shelf',
+        title: '$n piece${n == 1 ? '' : 's'} on the shelf',
         message: code.isEmpty
             ? 'Photograph it next so it can be listed.'
             : 'Product $code. Photograph it next so it can be listed.',

@@ -101,7 +101,7 @@ enum _PipelineFilter {
 
   String get emptyMessage => switch (this) {
         all => 'The catalogue is empty.',
-        inPipeline => 'Nothing in the pipeline — no record has Thaans still out.',
+        inPipeline => 'Nothing in the pipeline — no record has pieces still out.',
         ready => 'Nothing back from Ironing yet.',
         shelved => 'Nothing put on the shelf from the pipeline yet.',
       };

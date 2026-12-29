@@ -37,10 +37,10 @@ void main() {
       expect(r.stage, 'Nellateeta');
       expect(r.needs, ['craft']);
       expect(r.pipeline.inPipeline, 3);
-      expect(r.pipeline.line, '6 Thaans · Nellateeta · needs craft');
+      expect(r.pipeline.line, '6 pieces · Nellateeta · needs craft');
     });
 
-    test('a record with no Thaans has no pipeline line', () {
+    test('a record with no pieces has no pipeline line', () {
       final r = CoreRecordRow.fromJson({...row, 'thaanCount': 0, 'finishedCount': 0, 'shelvedCount': 0, 'stage': null, 'needs': []});
       expect(r.pipeline.line, isNull);
     });
@@ -98,7 +98,7 @@ void main() {
       expect(d.pipeline.needs, ['craft', 'border']);
     });
 
-    test('REGRESSION: a server without `pipeline` reads as no Thaans', () {
+    test('REGRESSION: a server without `pipeline` reads as no pieces', () {
       final stale = Map<String, dynamic>.from(detail)..remove('pipeline');
       final d = CoreRecordDetail.fromJson(stale);
       expect(d.pipeline.thaanCount, 0);
@@ -144,7 +144,7 @@ void main() {
       expect(r.stage, 'Print');
       expect(r.needs, ['craft']);
       expect(r.swatch, isNotNull);
-      expect(r.summary, 'KC-0412 · Teal · Peacock · 6 Thaans');
+      expect(r.summary, 'KC-0412 · Teal · Peacock · 6 pieces');
     });
 
     test('is searchable by code, name, colour and motif', () {
@@ -162,13 +162,13 @@ void main() {
       expect(r.thaanCount, 0);
       expect(r.needs, isEmpty);
       expect(r.swatch, isNull);
-      expect(r.summary, 'C · 0 Thaans');
+      expect(r.summary, 'C · 0 pieces');
     });
   });
 
   group('CorePipelineThaan', () {
     // GET /api/v1/records/:id/thaans
-    test('parses a Thaan still in the pipeline', () {
+    test('parses a piece still in the pipeline', () {
       final t = CorePipelineThaan.fromJson(const {
         'id': 't-1',
         'code': 'T00002041',
@@ -191,7 +191,7 @@ void main() {
       expect(t.where, 'Out for Nellateeta');
     });
 
-    test('parses a shelved Thaan with its piece and location', () {
+    test('parses a shelved piece with its piece and location', () {
       final t = CorePipelineThaan.fromJson(const {
         'id': 't-2',
         'code': 'T00002042',
@@ -414,7 +414,7 @@ void main() {
       expect(t.code, 'T00002041');
     });
 
-    test('a Thaan not yet back from Print has no record and cannot be sorted', () {
+    test('a piece not yet back from Print has no record and cannot be sorted', () {
       final t = CoreThaanForReceive.fromJson({
         ...thaan,
         'stage': 'Salava',
@@ -481,7 +481,7 @@ void main() {
       expect(t.stockStatus, 'On shelf');
     });
 
-    test('a Thaan still in the pipeline has no piece, no location, no held flag', () {
+    test('a piece still in the pipeline has no piece, no location, no held flag', () {
       final t = CoreThaan.fromJson({
         ...lookup,
         'pieceCode': null,

@@ -1555,7 +1555,7 @@ String? _pipelineLine({
 }) {
   if (thaanCount <= 0) return null;
   return [
-    '$thaanCount Thaan${thaanCount == 1 ? '' : 's'}',
+    '$thaanCount piece${thaanCount == 1 ? '' : 's'}',
     if (stage != null && stage.isNotEmpty) stage,
     if (needs.isNotEmpty) 'needs ${needs.join(', ')}',
   ].join(' · ');
@@ -1645,7 +1645,7 @@ class CorePipelineRecord {
         code,
         if (colour != null && colour!.isNotEmpty) colour!,
         if (motif != null && motif!.isNotEmpty) motif!,
-        '$thaanCount Thaan${thaanCount == 1 ? '' : 's'}',
+        '$thaanCount piece${thaanCount == 1 ? '' : 's'}',
       ].join(' · ');
 
   /// Everything somebody might type to find this row.

@@ -61,7 +61,7 @@ class _StageThaansScreenState extends ConsumerState<StageThaansScreen> {
                   children: [
                     StatTile(
                       value: '$total',
-                      label: 'Thaan${total == 1 ? "" : "s"} across ${rows.length} bale/vendor group${rows.length == 1 ? "" : "s"}.',
+                      label: 'Piece${total == 1 ? "" : "s"} across ${rows.length} bale/vendor group${rows.length == 1 ? "" : "s"}.',
                       tone: BadgeTone.brand,
                     ),
                     const SizedBox(height: 12),

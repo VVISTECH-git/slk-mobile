@@ -101,7 +101,7 @@ class _StageList extends ConsumerWidget {
         value: summary,
         onRetry: () => ref.invalidate(stageSummaryProvider(baleType)),
         isEmpty: (rows) => rows.isEmpty,
-        emptyMessage: 'No Thaans on file yet.',
+        emptyMessage: 'No pieces on file yet.',
         data: (rows) {
           final total = rows.fold<int>(0, (s, r) => s + r.count);
           final maxCount = rows.fold<int>(1, (m, r) => r.count > m ? r.count : m);
@@ -112,7 +112,7 @@ class _StageList extends ConsumerWidget {
               AppCard(
                 child: StatTile(
                   value: '$total',
-                  label: 'Thaan${total == 1 ? "" : "s"} ${baleType != null ? "of $baleType " : ""}across the pipeline right now.',
+                  label: 'Piece${total == 1 ? "" : "s"} ${baleType != null ? "of $baleType " : ""}across the pipeline right now.',
                   tone: BadgeTone.brand,
                 ),
               ),
@@ -148,7 +148,7 @@ class _TypeList extends ConsumerWidget {
         value: summary,
         onRetry: () => ref.invalidate(typeSummaryProvider),
         isEmpty: (rows) => rows.isEmpty,
-        emptyMessage: 'No Thaans on file yet.',
+        emptyMessage: 'No pieces on file yet.',
         data: (rows) {
           final sorted = [...rows]..sort((a, b) => b.finishedFraction.compareTo(a.finishedFraction));
           return ListView(

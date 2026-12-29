@@ -73,7 +73,7 @@ class _ScanThaanScreenState extends ConsumerState<ScanThaanScreen> {
 
   Future<void> _cameraScan() async {
     final code = await Navigator.of(context).push<String>(
-      MaterialPageRoute(builder: (_) => const BarcodeScanScreen(title: 'Scan a Thaan')),
+      MaterialPageRoute(builder: (_) => const BarcodeScanScreen(title: 'Scan a piece')),
     );
     if (code != null) await _lookup(code);
   }
@@ -84,7 +84,7 @@ class _ScanThaanScreenState extends ConsumerState<ScanThaanScreen> {
       title: 'Flag $code damaged',
       subtitle: thaan.lastStage != null
           ? 'Last at ${thaan.lastStage}${thaan.lastVendorName != null ? ' · ${thaan.lastVendorName}' : ''}.'
-          : 'No stage recorded for this Thaan yet.',
+          : 'No stage recorded for this piece yet.',
       child: _FlagDamagedSheet(code: code, thaan: thaan),
     );
     if (flagged == true && mounted) {
@@ -98,7 +98,7 @@ class _ScanThaanScreenState extends ConsumerState<ScanThaanScreen> {
   /// again afterwards so it shows the new record.
   Future<void> _moveToRecord(CoreThaan thaan, String code) async {
     if (thaan.id == null) {
-      showError(context, "The server didn't say which Thaan this is — it needs updating before records work here.");
+      showError(context, "The server didn't say which piece this is — it needs updating before records work here.");
       return;
     }
     final outcome = await showAppSheet<AddThaansOutcome>(
@@ -125,7 +125,7 @@ class _ScanThaanScreenState extends ConsumerState<ScanThaanScreen> {
         if (!_busy) _lookup(code);
       },
       child: AppPage(
-      title: 'Scan a Thaan',
+      title: 'Scan a piece',
       actions: const [ThemeButton()],
       padded: false,
       body: ListView(
@@ -133,7 +133,7 @@ class _ScanThaanScreenState extends ConsumerState<ScanThaanScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           AppTextField(
-            label: 'Thaan code',
+            label: 'Piece code',
             hint: 'e.g. T00002048',
             helper: "Scan a printed label's QR with the camera, or type its code.",
             controller: _field,
@@ -147,13 +147,13 @@ class _ScanThaanScreenState extends ConsumerState<ScanThaanScreen> {
           if (_busy)
             Padding(
               padding: const EdgeInsets.all(24),
-              child: LoadingState(message: 'Looking up ${_lookingUp ?? 'the Thaan'}…'),
+              child: LoadingState(message: 'Looking up ${_lookingUp ?? 'the piece'}…'),
             ),
           if (_notFoundCode != null && !_busy)
             EmptyState(
               compact: true,
               icon: Icons.search_off,
-              title: 'No Thaan found for "$_notFoundCode".',
+              title: 'No piece found for "$_notFoundCode".',
             ),
           if (_result != null && !_busy)
             _ThaanCard(
@@ -208,7 +208,7 @@ class _ThaanCard extends StatelessWidget {
           if (t.invoiceDate != null) KeyValueRow('Invoice date', t.invoiceDate!),
           if (t.invoiceAmount != null) KeyValueRow('Invoice amount', '₹${t.invoiceAmount!.toStringAsFixed(2)}'),
           KeyValueRow('Bale total', '${_num(t.metresReceived)} ${t.uom}${t.baleCount > 1 ? ' · ${t.baleCount} bales' : ''}'),
-          if (t.perThaanMetres != null) KeyValueRow('This Thaan\'s share', '${_num(t.perThaanMetres!)} ${t.uom}'),
+          if (t.perThaanMetres != null) KeyValueRow('This piece\'s share', '${_num(t.perThaanMetres!)} ${t.uom}'),
           KeyValueRow('Second print', t.needsSecondPrint ? 'Yes' : 'No'),
           if (t.baleNotes != null && t.baleNotes!.isNotEmpty) KeyValueRow('Bale notes', t.baleNotes!),
           KeyValueRow('QR generated', t.qrGeneratedAt ?? 'Not yet'),

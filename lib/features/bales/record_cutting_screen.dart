@@ -247,7 +247,7 @@ class _RecordThaansSheetState extends ConsumerState<_RecordThaansSheet> {
     final ok = await showConfirmDialog(
       context,
       title: 'Generate QR codes for ${_bale.code}?',
-      message: "Assigns a permanent code to the $remaining Thaan${remaining == 1 ? '' : 's'} still waiting on one"
+      message: "Assigns a permanent code to the $remaining piece${remaining == 1 ? '' : 's'} still waiting on one"
           '${already > 0 ? ' — the $already already coded ${already == 1 ? 'stays' : 'stay'} untouched' : ''}. '
           "This can't be undone — a code, once generated, is fixed.",
       confirmLabel: 'Generate',
@@ -337,8 +337,8 @@ class _RecordThaansSheetState extends ConsumerState<_RecordThaansSheet> {
           _bale.thaanCount == 0
               ? "This bale hasn't been cut yet."
               : qrRemaining <= 0
-                  ? 'Every Thaan from this bale already has a code.'
-                  : '$qrRemaining Thaan${qrRemaining == 1 ? '' : 's'} still waiting on a code.',
+                  ? 'Every piece from this bale already has a code.'
+                  : '$qrRemaining piece${qrRemaining == 1 ? '' : 's'} still waiting on a code.',
           icon: Icons.qr_code_2,
         ),
         const SizedBox(height: 10),
@@ -361,7 +361,7 @@ class _RecordThaansSheetState extends ConsumerState<_RecordThaansSheet> {
         if (_bale.qrGeneratedCount == 0)
           Padding(
             padding: const EdgeInsets.only(top: 6),
-            child: Text('No Thaans here have a QR code yet.', style: hintStyle),
+            child: Text('No pieces here have a QR code yet.', style: hintStyle),
           ),
       ],
     );

@@ -54,7 +54,7 @@ class ScanProblem {
 /// needed to talk about several Thaans instead of one, for the handful of
 /// verb shapes the actual messages use.
 String _pluralizeReason(String reason) {
-  if (reason == 'No Thaan with code "".') return "aren't on file.";
+  if (reason == 'No piece with code "".') return "aren't on file.";
   if (reason.startsWith('is ')) return 'are ${reason.substring(3)}';
   if (reason.startsWith("isn't ")) return "aren't ${reason.substring(6)}";
   if (reason.startsWith('has ')) return 'have ${reason.substring(4)}';
@@ -74,7 +74,7 @@ List<String> summarizeProblems(List<ScanProblem> problems) {
       if (group.length == 1)
         group.first.solo
       else
-        '${group.length} Thaans ${_pluralizeReason(group.first._reason)}'.trim(),
+        '${group.length} pieces ${_pluralizeReason(group.first._reason)}'.trim(),
   ];
 }
 
@@ -356,7 +356,7 @@ class _LiveScannerState extends State<_LiveScanner> {
           controller: c,
           autofocus: true,
           textCapitalization: TextCapitalization.characters,
-          decoration: const InputDecoration(labelText: 'Thaan code', hintText: 'e.g. T00002048'),
+          decoration: const InputDecoration(labelText: 'Piece code', hintText: 'e.g. T00002048'),
           onSubmitted: (v) => Navigator.pop(ctx, v.trim()),
         ),
         actions: [
@@ -675,7 +675,7 @@ class _SendPanelState extends ConsumerState<_SendPanel>
       _busy = false;
     });
     if (outcome.resolved.isNotEmpty) {
-      showOk(context, 'Restored ${outcome.resolved.length} scanned Thaan${outcome.resolved.length == 1 ? '' : 's'} from before the app closed.');
+      showOk(context, 'Restored ${outcome.resolved.length} scanned piece${outcome.resolved.length == 1 ? '' : 's'} from before the app closed.');
     }
     if (outcome.problems.isNotEmpty) {
       _reject(outcome.problems);
@@ -799,7 +799,7 @@ class _SendPanelState extends ConsumerState<_SendPanel>
 
     final ok = await showConfirmDialog(
       context,
-      title: 'Send ${_items.length} Thaan${_items.length == 1 ? '' : 's'} for ${tripLabel(stage, _through)}?',
+      title: 'Send ${_items.length} piece${_items.length == 1 ? '' : 's'} for ${tripLabel(stage, _through)}?',
       message: (_vendorId == _vendorInHouse
               ? 'Going to in-house.'
               : 'Going to ${ref.read(coreVendorsProvider).value?.firstWhere((v) => v.id == _vendorId).name ?? 'that vendor'}.') +
@@ -1115,7 +1115,7 @@ class _ReceivePanelState extends ConsumerState<_ReceivePanel>
     _take(outcome);
     setState(() => _busy = false);
     if (outcome.resolved.isNotEmpty) {
-      showOk(context, 'Restored ${outcome.resolved.length} scanned Thaan${outcome.resolved.length == 1 ? '' : 's'} from before the app closed.');
+      showOk(context, 'Restored ${outcome.resolved.length} scanned piece${outcome.resolved.length == 1 ? '' : 's'} from before the app closed.');
     }
     if (outcome.problems.isNotEmpty) {
       _reject(outcome.problems);
@@ -1221,7 +1221,7 @@ class _ReceivePanelState extends ConsumerState<_ReceivePanel>
     final group = await showAppSheet<_RecordGroup>(
       context,
       title: 'New group',
-      subtitle: 'The Thaans that share one colour and one motif become one record.',
+      subtitle: 'The pieces that share one colour and one motif become one record.',
       child: _GroupSheet(
         excludeIds: {for (final g in _groups) if (g.colourwayId != null) g.colourwayId!},
       ),
@@ -1258,7 +1258,7 @@ class _ReceivePanelState extends ConsumerState<_ReceivePanel>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (_groups.isEmpty)
-            const InlineNotice('No groups yet — make one for this Thaan.')
+            const InlineNotice('No groups yet — make one for this piece.')
           else
             AppListGroup(
               children: [
@@ -1307,7 +1307,7 @@ class _ReceivePanelState extends ConsumerState<_ReceivePanel>
   String _groupSubtitle(_RecordGroup g) {
     final n = _countIn(_groups.indexOf(g));
     return [
-      '$n Thaan${n == 1 ? '' : 's'} here',
+      '$n piece${n == 1 ? '' : 's'} here',
       g.isNew ? 'new record' : '${g.code} · ${g.existingCount} already',
     ].join(' · ');
   }
@@ -1335,7 +1335,7 @@ class _ReceivePanelState extends ConsumerState<_ReceivePanel>
             : null,
         thaanIds: ids,
       ));
-      lines.add('${g.label} — ${ids.length} Thaan${ids.length == 1 ? '' : 's'}${g.isNew ? ' (new record)' : ''}');
+      lines.add('${g.label} — ${ids.length} piece${ids.length == 1 ? '' : 's'}${g.isNew ? ' (new record)' : ''}');
     }
     final unsorted = _eligible.where((t) => _assignment[t.id] == null && t.colourwayId == null).length;
     if (unsorted > 0) {
@@ -1348,8 +1348,8 @@ class _ReceivePanelState extends ConsumerState<_ReceivePanel>
     // stage name would be true of all of them.
     final stages = _items.map((t) => tripLabel(t.stage, t.throughStage)).toSet();
     final title = stages.length == 1
-        ? 'Receiving ${_items.length} Thaan${_items.length == 1 ? '' : 's'} after ${stages.first}?'
-        : 'Receive ${_items.length} Thaan${_items.length == 1 ? '' : 's'}?';
+        ? 'Receiving ${_items.length} piece${_items.length == 1 ? '' : 's'} after ${stages.first}?'
+        : 'Receive ${_items.length} piece${_items.length == 1 ? '' : 's'}?';
 
     final ok = await showConfirmDialog(
       context,
@@ -1531,14 +1531,14 @@ class _SortCard extends StatelessWidget {
           CardTitle(
             'Sort into records',
             subtitle: unsorted == 0
-                ? 'Every Thaan back from Print has a group.'
-                : '$unsorted back from Print still unsorted — make a group, or tap a Thaan to sort it.',
+                ? 'Every piece back from Print has a group.'
+                : '$unsorted back from Print still unsorted — make a group, or tap a piece to sort it.',
           ),
           const SizedBox(height: 10),
           if (groups.isEmpty)
             const InlineNotice(
-              'Pick a colour and a motif for this delivery — every scanned Thaan goes into that record. '
-              'A second design is a second group; Sort… moves Thaans across.',
+              'Pick a colour and a motif for this delivery — every scanned piece goes into that record. '
+              'A second design is a second group; Sort… moves pieces across.',
               icon: Icons.palette_outlined,
             )
           else
@@ -1549,7 +1549,7 @@ class _SortCard extends StatelessWidget {
                     dense: true,
                     title: g.label,
                     subtitle: [
-                      '${countIn(i)} Thaan${countIn(i) == 1 ? '' : 's'}',
+                      '${countIn(i)} piece${countIn(i) == 1 ? '' : 's'}',
                       g.isNew ? 'new record' : '${g.code} · ${g.existingCount} already',
                     ].join(' · '),
                     trailing: AppIconButton(

@@ -121,7 +121,7 @@ class _RecordFillScreenState extends ConsumerState<RecordFillScreen> {
         ? null
         : [
             if (d.designCode != null) d.designCode!,
-            if (d.thaanCount > 0) '${d.thaanCount} Thaan${d.thaanCount == 1 ? '' : 's'}',
+            if (d.thaanCount > 0) '${d.thaanCount} piece${d.thaanCount == 1 ? '' : 's'}',
             if (d.stage.isNotEmpty) 'at ${d.stage}',
           ].join(' · ');
 

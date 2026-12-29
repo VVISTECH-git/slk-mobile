@@ -92,9 +92,9 @@ class _ThaanLabelsScreenState extends ConsumerState<ThaanLabelsScreen> {
 
     final Widget body;
     if (_loading) {
-      body = const LoadingState(message: 'Loading Thaan codes…');
+      body = const LoadingState(message: 'Loading piece codes…');
     } else if (_codes.isEmpty) {
-      body = const EmptyState(icon: Icons.qr_code_2, title: 'No Thaans here have a QR code yet.');
+      body = const EmptyState(icon: Icons.qr_code_2, title: 'No pieces here have a QR code yet.');
     } else {
       body = SingleChildScrollView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -103,7 +103,7 @@ class _ThaanLabelsScreenState extends ConsumerState<ThaanLabelsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             InlineNotice(
-              '${_codes.length} Thaan${_codes.length == 1 ? '' : 's'} coded, '
+              '${_codes.length} piece${_codes.length == 1 ? '' : 's'} coded, '
               '${_codes.first} to ${_codes.last}.',
               icon: Icons.qr_code_2,
             ),

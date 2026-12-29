@@ -117,8 +117,8 @@ class _VendorDetailScreenState extends ConsumerState<VendorDetailScreen> {
   Future<void> _writeOff(CoreDamagedThaan d) async {
     final ok = await showConfirmDialog(
       context,
-      title: 'Write off this Thaan?',
-      message: '${d.thaanCode ?? "This Thaan"} from bale ${d.baleCode} will be written off. This cannot be undone.',
+      title: 'Write off this piece?',
+      message: '${d.thaanCode ?? "This piece"} from bale ${d.baleCode} will be written off. This cannot be undone.',
       confirmLabel: 'Write off',
       danger: true,
     );
@@ -189,7 +189,7 @@ class _VendorDetailScreenState extends ConsumerState<VendorDetailScreen> {
                       _LedgerRow(entry: e, selected: _selected, onToggle: () => _toggleSelected(e.id)),
                   ],
                 ),
-              const SectionHeader('Damaged Thaans', top: 24),
+              const SectionHeader('Damaged pieces', top: 24),
               AsyncView(
                 value: damaged,
                 onRetry: () => ref.invalidate(vendorDamagedProvider(widget.vendorId)),

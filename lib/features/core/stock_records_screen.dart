@@ -77,7 +77,7 @@ class _StockRecordsScreenState extends ConsumerState<StockRecordsScreen> {
       /*
         The server's own words, shown as they are.
 
-        "That is not an SLK label" and "No Thaan carries that code" are
+        "That is not an SLK label" and "No piece carries that code" are
         different answers to a scan and the difference matters — the first is
         a QR from somewhere else, the second is one of ours that nobody has
         entered. Restating them here would mean two places to keep honest.
@@ -155,7 +155,7 @@ class _StockRecordsScreenState extends ConsumerState<StockRecordsScreen> {
               children: [
                 Expanded(
                   child: AppTextField(
-                    label: 'Thaan or piece code',
+                    label: 'Piece code',
                     hint: 'T00002048',
                     controller: _field,
                     focusNode: _focus,
