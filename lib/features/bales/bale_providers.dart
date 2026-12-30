@@ -102,12 +102,6 @@ class BaleRepository {
     return (data as Map)['message'] as String;
   }
 
-  /// Closes a bale's cutting out — nothing more will be cut from it.
-  Future<String> markCuttingComplete(String baleId) async {
-    final data = await ref.read(coreApiProvider).post('/bales/$baleId/complete');
-    return (data as Map)['message'] as String;
-  }
-
   /// Assigns permanent QR codes to every Thaan from this bale that doesn't
   /// have one yet. Irreversible per Thaan — see the web's own confirm
   /// dialog wording, which this mirrors.

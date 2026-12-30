@@ -145,8 +145,7 @@ class _BaleRow extends StatelessWidget {
 /// Recording Thaans cut from one bale — reusable across more than one
 /// recording in the same visit, since cutting can be partial (see the
 /// decision doc's "Re-revised" note): record some, keep the sheet open,
-/// record more, and only close it out with "Mark cutting complete" once
-/// nothing more will be cut from this bale.
+/// record more. Nothing closes a bale out, so more can be added at any time.
 ///
 /// Rendered inside [showAppSheet], which supplies the grabber, the bale's
 /// title line and the keyboard inset — this is only the sheet's content.
@@ -169,7 +168,6 @@ class _RecordThaansSheetState extends ConsumerState<_RecordThaansSheet> {
   String? _recordKey;
 
   bool _recording = false;
-  bool _completing = false;
   bool _generatingQr = false;
 
   @override
@@ -227,20 +225,6 @@ class _RecordThaansSheetState extends ConsumerState<_RecordThaansSheet> {
     }
   }
 
-  Future<void> _complete() async {
-    setState(() => _completing = true);
-    try {
-      final message = await ref.read(baleRepositoryProvider).markCuttingComplete(_bale.id);
-      if (!mounted) return;
-      showOk(context, message);
-      Navigator.of(context).pop();
-    } catch (e) {
-      if (mounted) showError(context, e);
-    } finally {
-      if (mounted) setState(() => _completing = false);
-    }
-  }
-
   Future<void> _generateQr() async {
     final remaining = _bale.thaanCount - _bale.qrGeneratedCount;
     final already = _bale.qrGeneratedCount;
@@ -285,26 +269,22 @@ class _RecordThaansSheetState extends ConsumerState<_RecordThaansSheet> {
   @override
   Widget build(BuildContext context) {
     final p = context.p;
-    final busy = _recording || _completing || _generatingQr;
+    final busy = _recording || _generatingQr;
     final qrRemaining = _bale.thaanCount - _bale.qrGeneratedCount;
     final hintStyle = TextStyle(fontSize: 12, color: p.textMuted);
-    final cut = _bale.status == 'cut';
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         InlineNotice(
-          cut
-              ? 'Cutting is complete — ${_bale.thaanCount} piece${_bale.thaanCount == 1 ? '' : 's'}.'
-              : _bale.thaanCount > 0
-                  ? '${_bale.thaanCount} piece${_bale.thaanCount == 1 ? '' : 's'} recorded so far.'
-                  : 'No pieces recorded yet.',
+          _bale.thaanCount > 0
+              ? '${_bale.thaanCount} piece${_bale.thaanCount == 1 ? '' : 's'} recorded so far.'
+              : 'No pieces recorded yet.',
           icon: Icons.content_cut,
         ),
-        if (!cut) ...[
-          const SizedBox(height: 14),
-          AppTextField(
+        const SizedBox(height: 14),
+        AppTextField(
           label: 'Pieces just cut',
           controller: _count,
           autofocus: true,
@@ -319,19 +299,6 @@ class _RecordThaansSheetState extends ConsumerState<_RecordThaansSheet> {
           busy: _recording,
           onPressed: busy ? null : _record,
         ),
-        const SizedBox(height: 10),
-        AppButton.secondary(
-          label: 'Mark cutting complete',
-          icon: Icons.check_circle_outline,
-          busy: _completing,
-          onPressed: busy || _bale.thaanCount == 0 ? null : _complete,
-        ),
-          if (_bale.thaanCount == 0)
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text('Record at least one piece before this bale can be marked cut.', style: hintStyle),
-            ),
-        ],
         const SectionHeader('QR codes', top: 20),
         InlineNotice(
           _bale.thaanCount == 0
